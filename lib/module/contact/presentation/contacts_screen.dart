@@ -154,7 +154,9 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
   Future<void> _invite() async {
     try {
       await SharePlus.instance.share(
-        ShareParams(text: 'Chat with me on Mitra — install it here: https://mitra.app'),
+        ShareParams(
+            text:
+                'Chat with me on Connect — install it here: https://anantrixtechnologies.com/connect'),
       );
     } catch (_) {}
   }

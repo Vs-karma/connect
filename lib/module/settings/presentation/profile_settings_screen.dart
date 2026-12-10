@@ -380,12 +380,12 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen>
 
   Future<void> _openFeedback() async {
     final uri = Uri.parse(
-        'mailto:support@mitra.app?subject=${Uri.encodeComponent('Mitra App Feedback')}');
+        'mailto:support@anantrixtechnologies.com?subject=${Uri.encodeComponent('Connect App Feedback')}');
     try {
       final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!ok && mounted) _snack('support@mitra.app');
+      if (!ok && mounted) _snack('support@anantrixtechnologies.com');
     } catch (_) {
-      if (mounted) _snack('support@mitra.app');
+      if (mounted) _snack('support@anantrixtechnologies.com');
     }
   }
 
@@ -393,7 +393,8 @@ class _ProfileSettingsScreenState extends ConsumerState<ProfileSettingsScreen>
     try {
       await SharePlus.instance.share(
         ShareParams(
-          text: 'I use Connect to get instant updates from my shop. Join me: https://connect-messenger.com',
+          text:
+              'I use Connect to get instant updates from my shop. Join me: https://anantrixtechnologies.com/connect',
         ),
       );
     } catch (_) {}
