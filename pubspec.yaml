@@ -1,7 +1,7 @@
 name: connect
 description: "Vyapar Connect — shop broadcast app."
 
-version: 1.0.0+2
+version: 1.0.0+4
 
 environment:
   sdk: ^3.11.5
