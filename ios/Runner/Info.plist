@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Connect</string>
+	<string>Connect Connections</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Connect</string>
+	<string>Connect Connections</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -50,13 +50,13 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSContactsUsageDescription</key>
-	<string>Mitra uses your contacts so you can pick who to broadcast to.</string>
+	<string>Connect uses your contacts so you can pick who to broadcast to.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Mitra uses the camera to attach photos to your broadcasts.</string>
+	<string>Connect uses the camera to attach photos to your broadcasts.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Mitra uses your photo library to attach images to your broadcasts.</string>
+	<string>Connect uses your photo library to attach images to your broadcasts.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Mitra uses Face ID to lock the app for your security.</string>
+	<string>Connect uses Face ID to lock the app for your security.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Connect uses the microphone to record voice messages you send in chats.</string>
 	<key>UILaunchStoryboardName</key>
