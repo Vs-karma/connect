@@ -1,0 +1,13 @@
+# Release signing config for the Connect Android app.
+#
+# 1. Copy this file to `key.properties` (same folder) and fill in your real values.
+# 2. Generate the keystore with the keytool command in android/README-signing.md.
+# 3. NEVER commit key.properties or the .jks file — both are git-ignored.
+#
+# storeFile is resolved relative to the android/app module, so a keystore placed at
+# android/app/upload-keystore.jks is referenced simply as "upload-keystore.jks".
+
+storePassword=123456
+keyPassword=123456
+keyAlias=upload
+storeFile=upload-keystore.jks
