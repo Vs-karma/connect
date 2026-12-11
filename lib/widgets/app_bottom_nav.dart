@@ -3,7 +3,6 @@ import 'package:connect/res/text_style.dart';
 import 'package:connect/utility/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// The app's bottom navigation: Home, Broadcast, Settings.
 class AppBottomNav extends StatelessWidget {
@@ -26,10 +25,10 @@ class AppBottomNav extends StatelessWidget {
         top: false,
         child: Row(
           children: [
-            _item(0, PhosphorIconsFill.house, PhosphorIconsRegular.house, l10n.home, badge: homeBadge),
-            _item(1, PhosphorIconsFill.storefront, PhosphorIconsRegular.storefront, l10n.storesTab),
-            _item(2, PhosphorIconsFill.broadcast, PhosphorIconsRegular.broadcast, l10n.broadcast),
-            _item(3, PhosphorIconsFill.gearSix, PhosphorIconsRegular.gearSix, l10n.settings),
+            _item(0, Icons.home, Icons.home_outlined, l10n.home, badge: homeBadge),
+            _item(1, Icons.storefront, Icons.storefront_outlined, l10n.storesTab),
+            _item(2, Icons.campaign, Icons.campaign_outlined, l10n.broadcast),
+            _item(3, Icons.settings, Icons.settings_outlined, l10n.settings),
           ],
         ),
       ),
