@@ -4,6 +4,7 @@ import 'package:connect/module/chat/presentation/chat_thread_screen.dart';
 import 'package:connect/module/chat/presentation/widgets/conversation_tile.dart';
 import 'package:connect/res/app_colors.dart';
 import 'package:connect/res/text_style.dart';
+import 'package:connect/services/notification_controller.dart';
 import 'package:connect/utility/l10n_extension.dart';
 import 'package:connect/widgets/app_bar.dart';
 import 'package:connect/widgets/app_search_field.dart';
@@ -46,7 +47,10 @@ class _BroadcastScreenState extends ConsumerState<BroadcastScreen> with WidgetsB
   }
 
   Future<void> _checkNotifPermission() async {
-    final granted = await Permission.notification.isGranted;
+    // Ask the messaging layer directly (the real source of truth for push delivery).
+    // permission_handler can report "not granted" on iOS even when notifications are
+    // authorized, which left this banner showing despite push working.
+    final granted = await ref.read(pushServiceProvider).hasPermission();
     if (mounted && granted != _notifGranted) {
       setState(() => _notifGranted = granted);
     }

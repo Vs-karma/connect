@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:connect/services/active_chat.dart';
 import 'package:connect/services/pending_chat.dart';
@@ -36,6 +37,10 @@ class PushService {
     await _local
         .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(_channel);
+    // iOS only: let the system present the foreground notification. Firebase owns the iOS
+    // notification delegate, so this is the single lever for foreground display there —
+    // our _local.show is gated by it too. On iOS we therefore DON'T also call _local.show
+    // (that produced duplicate banners). Android isn't affected by this call.
     await _fm.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
 
     FirebaseMessaging.onMessage.listen(_showForeground);
@@ -56,6 +61,16 @@ class PushService {
         settings.authorizationStatus == AuthorizationStatus.provisional;
   }
 
+  /// Current authorization status straight from the messaging layer (the source of
+  /// truth for whether pushes are delivered). Use this for UI like the "enable
+  /// notifications" banner — it stays in sync with what actually controls delivery,
+  /// unlike permission_handler which can disagree on iOS.
+  Future<bool> hasPermission() async {
+    final settings = await _fm.getNotificationSettings();
+    return settings.authorizationStatus == AuthorizationStatus.authorized ||
+        settings.authorizationStatus == AuthorizationStatus.provisional;
+  }
+
   Future<String?> getToken() => _fm.getToken();
 
   Stream<String> get onTokenRefresh => _fm.onTokenRefresh;
@@ -65,7 +80,12 @@ class PushService {
     if (type == 'MESSAGE' || type == 'BROADCAST') {
       _incoming.add(message.data);
     }
-    // Suppress the notification for the conversation the user is currently viewing
+    // iOS presents the foreground notification itself (see init). Showing a local one too
+    // would double it, and iOS's delegate is owned by Firebase so we can't suppress per
+    // message anyway. Only Android needs us to present foreground notifications.
+    if (!Platform.isAndroid) return;
+
+    // Android: suppress the notification for the conversation the user is currently viewing
     // (the message shows up live in the thread instead).
     if (type == 'MESSAGE' && ActiveChat.instance.isOpen(message.data['conversationId'] as String?)) {
       return;
@@ -85,7 +105,11 @@ class PushService {
           priority: Priority.high,
           icon: '@mipmap/ic_launcher',
         ),
-        iOS: const DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(
+          presentAlert: true,
+          presentBanner: true,
+          presentSound: true,
+        ),
       ),
       // carry the routing data + title so a tap can open the thread
       payload: jsonEncode({...message.data, '_title': n.title ?? ''}),
